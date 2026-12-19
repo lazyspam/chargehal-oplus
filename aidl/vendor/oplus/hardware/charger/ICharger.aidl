@@ -140,6 +140,11 @@ interface ICharger {
     String getChgConfig(int flag, in String extra, int callerName);
     int setUsbEyeDiagram(int model, in String eyeDiagram, boolean isDefaultEyeDiagram);
     String getUsbCurrentEyeDiagram(int model);
+    // V12, transaction order as in the ColorOS 17 V12-java stub
+    String queryRgcpHboostInfo();
+    String setCV(int cv, int callerName);
+    String getDeepSleepClustersSleepWake();
+    String getPowerbankInfo(in String extra, int callerName);
 
     int getInterfaceVersion();
     String getInterfaceHash();

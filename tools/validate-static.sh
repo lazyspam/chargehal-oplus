@@ -3,7 +3,7 @@
 set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="${1:-$ROOT/dist/vendor.oplus.hardware.charger-V11-service}"
+BIN="${1:-$ROOT/dist/vendor.oplus.hardware.charger-V12-service}"
 
 ADAPTER="$ROOT/src/adapter.rs"
 SYSFS="$ROOT/src/backend/sysfs.rs"
@@ -147,7 +147,7 @@ fi
 if ! rg -q '^\s+String getUsbCurrentEyeDiagram\(int model\);' "$OPLUS_AIDL"; then
     fail "ICharger transaction code 130 changed; the device order is fixed"
 fi
-if ! rg -q '^pub const INTERFACE_HASH: &str = "046dfc7a9ca30bfca848ced6e9474f47437b0db7";$' "$ROOT/src/lib.rs"; then
+if ! rg -q '^pub const INTERFACE_HASH: &str = "fe84d18cb5595f64620e559af7f86413aa09a095";$' "$ROOT/src/lib.rs"; then
     fail "ICharger interface hash no longer matches the official device library"
 fi
 

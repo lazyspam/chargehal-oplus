@@ -476,6 +476,24 @@ impl ICharger for ChargerBinderService {
         Ok(self.adapter.usb_eye_diagram.lock().clone())
     }
 
+    // V12 additions: nothing on non-OPlus hardware backs them, so answer an
+    // empty reading instead of failing the call.
+    fn queryRgcpHboostInfo(&self) -> BinderResult<String> {
+        Ok(String::new())
+    }
+
+    fn setCV(&self, _cv: i32, _callerName: i32) -> BinderResult<String> {
+        Ok(String::new())
+    }
+
+    fn getDeepSleepClustersSleepWake(&self) -> BinderResult<String> {
+        Ok(String::new())
+    }
+
+    fn getPowerbankInfo(&self, _extra: &str, _callerName: i32) -> BinderResult<String> {
+        Ok(String::new())
+    }
+
     fn testKitFeatureTest(&self, _index: i32) -> BinderResult<testKitFeatureTestResult> {
         Ok(testKitFeatureTestResult {
             r#str: "unsupported".into(),
